@@ -1,11 +1,11 @@
-package ru.yandex.buggyweatherapp.model
+package ru.yandex.buggyweatherapp.domain.model
 
-data class Location(
+internal data class Location(
     val latitude: Double,
     val longitude: Double,
     val name: String? = null
 ) {
-    
+
     override fun toString(): String {
         var result = ""
         result += "Latitude: $latitude, "
@@ -15,8 +15,7 @@ data class Location(
         }
         return result
     }
-    
-    
+
     override fun equals(other: Any?): Boolean {
         if (other !is Location) return false
         return latitude == other.latitude && longitude == other.longitude
